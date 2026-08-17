@@ -1,0 +1,22 @@
+cloud_pct.innerHTML = response.clouds.all;
+temp.innerHTML = response.main.temp;
+feels_like.innerHTML = response.main.feels_like;
+humidity.innerHTML = response.main.humidity;
+min_temp.innerHTML = response.main.temp_min;
+max_temp.innerHTML = response.main.temp_max;
+wind_speed.innerHTML = response.wind.speed;
+wind_degrees.innerHTML = response.wind.deg;
+sunrise.innerHTML = response.sys.sunrise;
+sunset.innerHTML = response.sys.sunset;
+
+
+
+
+
+
+
+
+
+
+
+

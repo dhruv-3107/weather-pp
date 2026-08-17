@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Weather Station</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__mark" aria-hidden="true">&#9737;</span>
+            <span>Weather&nbsp;Station</span>
+        </div>
+
+        <nav class="topbar__quick" aria-label="Quick locations">
+            <span class="topbar__label">Jump to</span>
+            <a href="#" data-quick-city="Delhi">Delhi</a>
+            <a href="#" data-quick-city="Seattle">Seattle</a>
+            <a href="#" data-quick-city="Bangalore">Bangalore</a>
+        </nav>
+
+        <form class="topbar__search" role="search" id="searchForm">
+            <label for="city" class="visually-hidden">Search a city</label>
+            <input id="city" type="search" placeholder="Search a city…" autocomplete="off">
+            <button type="submit" id="submit">Search</button>
+        </form>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" aria-live="polite">
+            <div class="hero__content-wrapper">
+                <div class="hero__reading">
+                    <p class="hero__eyebrow">Currently reporting from</p>
+                    <h1 class="hero__city"><span id="cityName">Delhi</span></h1>
+                    <div class="hero__temp">
+                        <span id="heroTemp">–</span><span class="hero__unit">&#8451;</span>
+                    </div>
+                    <ul class="hero__stats">
+                        <li><span class="hero__stats-label">Feels like</span><span id="heroFeelsLike">–</span></li>
+                        <li><span class="hero__stats-label">Low</span><span id="heroLow">–</span></li>
+                        <li><span class="hero__stats-label">High</span><span id="heroHigh">–</span></li>
+                    </ul>
+                </div>
+
+                <div class="hero__instruments">
+                    <div class="instrument-dial">
+                        <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Wind direction compass">
+                            <circle class="dial-face" cx="60" cy="60" r="54" />
+                            <g class="dial-ticks">
+                                <line x1="60" y1="8" x2="60" y2="16" />
+                                <line x1="60" y1="104" x2="60" y2="112" />
+                                <line x1="8" y1="60" x2="16" y2="60" />
+                                <line x1="104" y1="60" x2="112" y2="60" />
+                            </g>
+                            <text class="dial-letter" x="60" y="20" text-anchor="middle">N</text>
+                            <text class="dial-letter" x="60" y="106" text-anchor="middle">S</text>
+                            <text class="dial-letter" x="14" y="64" text-anchor="middle">W</text>
+                            <text class="dial-letter" x="106" y="64" text-anchor="middle">E</text>
+                            <g id="windNeedle" class="dial-needle" style="transform-origin: 60px 60px;">
+                                <polygon points="60,20 66,60 60,72 54,60" />
+                            </g>
+                            <circle cx="60" cy="60" r="4" class="dial-hub" />
+                        </svg>
+                        <p class="instrument-dial__label">Wind &middot; <span id="windLabel">–</span></p>
+                    </div>
+
+                    <div class="instrument-dial">
+                        <svg viewBox="0 0 120 70" width="120" height="70" role="img" aria-label="Position of the sun">
+                            <path class="arc-track" d="M 10 60 A 50 50 0 0 1 110 60" />
+                            <circle id="sunDot" class="arc-sun" cx="10" cy="60" r="5" />
+                        </svg>
+                        <p class="instrument-dial__label"><span id="sunLabel">– &rarr; –</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DETAIL PANELS -->
+        <section class="instruments" aria-label="Detailed readings">
+            <article class="panel">
+                <header class="panel__header"><h2>Temperature</h2></header>
+                <p class="panel__figure"><span id="temp2">–</span><small>&#8451;</small></p>
+                <ul class="panel__list">
+                    <li><span>Current</span><span id="temp">–</span></li>
+                    <li><span>Minimum</span><span id="min_temp">–</span></li>
+                    <li><span>Maximum</span><span id="max_temp">–</span></li>
+                </ul>
+            </article>
+
+            <article class="panel">
+                <header class="panel__header"><h2>Humidity &amp; Cloud</h2></header>
+                <p class="panel__figure"><span id="humidity2">–</span><small>%</small></p>
+                <ul class="panel__list">
+                    <li><span>Cloud cover</span><span id="cloud_pct">–</span></li>
+                    <li><span>Feels like</span><span id="feels_like">–</span></li>
+                    <li><span>Humidity</span><span id="humidity">–</span></li>
+                </ul>
+            </article>
+
+            <article class="panel panel--accent">
+                <header class="panel__header"><h2>Wind</h2></header>
+                <p class="panel__figure"><span id="wind_speed2">–</span><small>km/h</small></p>
+                <ul class="panel__list">
+                    <li><span>Wind speed</span><span id="wind_speed">–</span></li>
+                    <li><span>Sunrise</span><span id="sunrise">–</span></li>
+                    <li><span>Sunset</span><span id="sunset">–</span></li>
+                    <li><span>Direction</span><span id="wind_degrees">–</span></li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- STATION LOG TABLE -->
+        <section class="log" aria-label="Other stations">
+            <div class="log__header">
+                <h2>Other stations</h2>
+                <p>Live readings from a few places we keep an eye on.</p>
+            </div>
+            <div class="log__table-wrap">
+                <table class="log__table" id="stationLog">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="log__city-col">Station</th>
+                            <th scope="col">Temp</th>
+                            <th scope="col">Feels</th>
+                            <th scope="col">Min</th>
+                            <th scope="col">Max</th>
+                            <th scope="col">Humid</th>
+                            <th scope="col">Cloud</th>
+                            <th scope="col">Wind</th>
+                            <th scope="col">Dir</th>
+                            <th scope="col">Sunrise</th>
+                            <th scope="col">Sunset</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-city="Shanghai">
+                            <th scope="row">Shanghai</th>
+                            <td data-field="temp">–</td><td data-field="feels_like">–</td>
+                            <td data-field="min_temp">–</td><td data-field="max_temp">–</td>
+                            <td data-field="humidity">–</td><td data-field="cloud_pct">–</td>
+                            <td data-field="wind_speed">–</td><td data-field="wind_degrees">–</td>
+                            <td data-field="sunrise">–</td><td data-field="sunset">–</td>
+                        </tr>
+                        <tr data-city="Boston">
+                            <th scope="row">Boston</th>
+                            <td data-field="temp">–</td><td data-field="feels_like">–</td>
+                            <td data-field="min_temp">–</td><td data-field="max_temp">–</td>
+                            <td data-field="humidity">–</td><td data-field="cloud_pct">–</td>
+                            <td data-field="wind_speed">–</td><td data-field="wind_degrees">–</td>
+                            <td data-field="sunrise">–</td><td data-field="sunset">–</td>
+                        </tr>
+                        <tr data-city="Lucknow">
+                            <th scope="row">Lucknow</th>
+                            <td data-field="temp">–</td><td data-field="feels_like">–</td>
+                            <td data-field="min_temp">–</td><td data-field="max_temp">–</td>
+                            <td data-field="humidity">–</td><td data-field="cloud_pct">–</td>
+                            <td data-field="wind_speed">–</td><td data-field="wind_degrees">–</td>
+                            <td data-field="sunrise">–</td><td data-field="sunset">–</td>
+                        </tr>
+                        <tr data-city="Kolkata">
+                            <th scope="row">Kolkata</th>
+                            <td data-field="temp">–</td><td data-field="feels_like">–</td>
+                            <td data-field="min_temp">–</td><td data-field="max_temp">–</td>
+                            <td data-field="humidity">–</td><td data-field="cloud_pct">–</td>
+                            <td data-field="wind_speed">–</td><td data-field="wind_degrees">–</td>
+                            <td data-field="sunrise">–</td><td data-field="sunset">–</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Readings via Open Weather 13 &middot; Temperatures in &#8451;</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
